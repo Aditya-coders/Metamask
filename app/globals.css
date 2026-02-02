@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ===== MetaMask Theme ===== */
+:root{
+  --bg:#fdeeea;
+  --ink:#111;
+  --purple:#3a0d45;
+  --card:#ffffffcc;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family: Inter, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Display headline */
+.hero-display{
+  font-weight:900;
+  letter-spacing:-0.04em;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Glass card */
+.glass{
+  background:var(--card);
+  backdrop-filter: blur(16px);
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:22px;
+  box-shadow:0 25px 50px rgba(0,0,0,.12);
 }
+
+.clip-diagonal {
+  clip-path: polygon(20% 0, 100% 0, 100% 100%, 40% 100%);
+}
+
+
+
+.clip-path-fox {
+  clip-path: polygon(
+    50% 0%, 100% 35%, 85% 100%,
+    50% 75%, 15% 100%, 0% 35%
+  );
+}
+
+
+
+
+
+.clip-diagonal {
+  clip-path: polygon(35% 0, 100% 0, 100% 100%, 60% 100%);
+}
+
+
+/* Lift hover */
+.lift{
+  transition:.35s ease;
+}
+.lift:hover{
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:0 40px 80px rgba(0,0,0,.18);
+}
+
+/* Buttons */
+.btn-main{
+  background:#000;
+  color:#fff;
+  padding:14px 34px;
+  border-radius:999px;
+  font-weight:700;
+  transition:.25s ease;
+}
+.btn-main:hover{transform:scale(1.05);background:#222}
+
+/* Float fox */
+@keyframes floaty{
+  0%{transform:translateY(0) rotate(-2deg)}
+  50%{transform:translateY(-16px) rotate(2deg)}
+  100%{transform:translateY(0) rotate(-2deg)}
+}
+.floaty{animation:floaty 4s ease-in-out infinite}

@@ -1,65 +1,170 @@
-import Image from "next/image";
+
+
+// "use client";
+// import { useRef } from "react";
+// import { motion, useScroll, useTransform } from "framer-motion";
+// import Navbar from "@/components/Navbar";
+// import Hero from "@/components/Hero";
+// import FoxThree from "@/components/FoxThree"; 
+// import WalletShowcase from "@/components/WalletShowcase";
+// import FeatureGrid from "@/components/FeatureGrid";
+// import SecurityGrid from "@/components/SecurityGrid";
+// import JumpWeb3 from "@/components/JumpWeb3";
+// import Footer from "@/components/Footer";
+// import BentoGrid from "@/components/BentoGrid";
+
+// export default function Home() {
+//   const containerRef = useRef(null);
+  
+//   const { scrollYProgress } = useScroll({
+//     target: containerRef,
+//     offset: ["start start", "end end"]
+//   });
+
+//   // 1. POSITION LOGIC: 
+//   // Start: 72vh (Button ke niche)
+//   // Second Section (0.2 scroll): 50% (Screen Center)
+//   // End (0.8 scroll): 120vh (Screen se bahar niche gir jaye)
+// // Is range ko update karein apne page.tsx mein:
+
+// // 1. POSITION: Start button ke niche (80vh), phir center (50vh)
+// const foxY = useTransform(
+//   scrollYProgress, 
+//   [0, 0.2, 0.7, 0.9], 
+//   ["80vh", "50vh", "50vh", "120vh"]
+// );
+
+// // 2. SIZE: Start (200px), Second section mein thoda focus (280px), phir end mein small (80px)
+// const foxSize = useTransform(
+//   scrollYProgress, 
+//   [0, 0.2, 0.7, 0.9], 
+//   [200, 280, 280, 80] 
+// );
+
+//   return (
+//     <div ref={containerRef} className="relative bg-[#fff4ec]">
+//       <Navbar />
+
+//       {/* Persistent Animated Fox */}
+//       <motion.div 
+//         style={{ 
+//           top: foxY,
+//           width: foxSize,
+//           height: foxSize,
+//           position: 'fixed',
+//           left: '50%',
+//           x: '-50%',
+//           y: '-50%', // Isse exact centering milti hai
+//           zIndex: 100, 
+//           pointerEvents: 'none'
+//         }}
+//         animate={{
+//           rotate: [0, 5, -5, 0], // Halki si rotation automatic movement ke liye
+//         }}
+//         transition={{
+//           rotate: { duration: 5, repeat: Infinity, ease: "easeInOut" }
+//         }}
+//       >
+//         <FoxThree size={foxSize} />
+//       </motion.div>
+
+//       <main className="max-w-[1400px] mx-auto px-6">
+//         <Hero />
+//         {/* Is section ke aate hi Fox center mein aa jayega */}
+//         <div id="second-section">
+//           <WalletShowcase />
+//         </div>
+//         <BentoGrid/>
+//         <FeatureGrid />
+//         <SecurityGrid />
+//         <JumpWeb3 />
+//       </main>
+//       <Footer />
+//     </div>
+//   );
+// }
+
+
+
+"use client";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import FoxThree from "@/components/FoxThree"; 
+import WalletShowcase from "@/components/WalletShowcase";
+import FeatureGrid from "@/components/FeatureGrid";
+import SecurityGrid from "@/components/SecurityGrid";
+import JumpWeb3 from "@/components/JumpWeb3";
+import Footer from "@/components/Footer";
+import BentoGrid from "@/components/BentoGrid";
 
 export default function Home() {
+  const containerRef = useRef(null);
+  
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"]
+  });
+
+  // --- FOX ANIMATION LOGIC ---
+  const foxY = useTransform(
+    scrollYProgress, 
+    [0, 0.2, 0.7, 0.9], 
+    ["80vh", "50vh", "50vh", "120vh"]
+  );
+
+  const foxSize = useTransform(
+    scrollYProgress, 
+    [0, 0.2, 0.7, 0.9], 
+    [200, 280, 280, 80] 
+  );
+
+  
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div ref={containerRef} className="relative bg-[#fff4ec]">
+      <Navbar />
+
+      {/* Persistent Animated Fox */}
+      <motion.div 
+        style={{ 
+          top: foxY,
+          width: foxSize,
+          height: foxSize,
+          position: 'fixed',
+          left: '50%',
+          x: '-50%',
+          y: '-50%',
+          zIndex: 100, 
+          pointerEvents: 'none'
+        }}
+        animate={{
+          rotate: [0, 5, -5, 0],
+        }}
+        transition={{
+          rotate: { duration: 5, repeat: Infinity, ease: "easeInOut" }
+        }}
+      >
+        <FoxThree size={foxSize} />
+      </motion.div>
+
+      <main className="max-w-[1400px] mx-auto px-6">
+        <Hero />
+        
+        {/* Pass scrollYProgress to synchronize the card "dive" */}
+        <div id="second-section">
+          <WalletShowcase progress={scrollYProgress} />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+
+        {/* BentoGrid will receive the card in Slot #2 */}
+        <BentoGrid progress={scrollYProgress} />
+        
+        <FeatureGrid />
+        <SecurityGrid />
+        <JumpWeb3 />
       </main>
+      
+      <Footer />
     </div>
   );
 }
